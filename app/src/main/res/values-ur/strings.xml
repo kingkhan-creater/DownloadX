@@ -1,0 +1,141 @@
+<resources>
+    <string name="app_name">DownloadX</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_downloads">Downloads</string>
+    <string name="nav_browser">Browser</string>
+    <string name="nav_files">Files</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Common Actions -->
+    <string name="action_analyze">Link Check Karein</string>
+    <string name="action_download">Download Karein</string>
+    <string name="action_paste">Paste</string>
+    <string name="action_clear">Saaf Karein</string>
+    <string name="action_pause">Rokein</string>
+    <string name="action_resume">Jari Rakhein</string>
+    <string name="action_retry">Dobara Koshish</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_remove">Hatayein</string>
+    <string name="action_details">Tafseel</string>
+    <string name="action_open">Kholein</string>
+    <string name="action_share">Share</string>
+    <string name="action_rename">Naam Badlein</string>
+    <string name="action_delete">Delete Karein</string>
+    <string name="action_copy_link">Link Copy Karein</string>
+    <string name="action_open_browser">Browser Mein Kholein</string>
+    <string name="action_detect_in_browser">Browser Mein Detect Karein</string>
+    <string name="browser_detected_badge">Mil Gaye</string>
+    <string name="browser_detected_title">Detect Hue Media aur Files</string>
+    <string name="browser_detected_subtitle">Is page par chalne wali public media/file requests. DRM-protected streams decrypt nahi hotin.</string>
+    <string name="action_pause_all">Sab Rokein</string>
+    <string name="action_resume_all">Sab Chalayein</string>
+    <string name="action_clear_completed">Mukammal Hatayein</string>
+    <string name="action_add_torrent">Torrent Shamil Karein</string>
+    <string name="action_pick_torrent">.torrent File Chunein</string>
+    <string name="action_save">Save Karein</string>
+    <string name="action_get_started">Shuru Karein</string>
+    <string name="action_allow_notifications">Notifications Ki Ijazat Dein</string>
+    <string name="action_skip_for_now">Abhi Skip Karein</string>
+    <string name="action_confirm">Tasdeeq Karein</string>
+    <string name="action_back">Peeche</string>
+
+    <!-- Home -->
+    <string name="home_subtitle">Tez, saaf aur local-first download manager</string>
+    <string name="home_url_label">File, stream, ya magnet link paste karein</string>
+    <string name="home_url_placeholder">https://example.com/file.zip ya magnet:?xt=...</string>
+    <string name="home_active_summary">Jari Downloads</string>
+    <string name="home_recent_downloads">Halia Downloads</string>
+    <string name="home_quick_categories">Categories</string>
+    <string name="home_empty_title">Shuru karne ke liye link paste karein</string>
+    <string name="home_empty_body">DownloadX pehle link ko inspect karta hai taake aapko asli file type, size aur support status nazar aaye.</string>
+    <string name="home_torrent_shortcut">Magnet ya .torrent add karein</string>
+
+    <!-- Analyzer -->
+    <string name="analyzer_title">Link Analyzer</string>
+    <string name="analyzer_loading">Headers, redirects aur manifest check ho raha hai…</string>
+    <string name="analyzer_original_url">Asli URL</string>
+    <string name="analyzer_final_host">Host</string>
+    <string name="analyzer_resource_type">Resource Qisam</string>
+    <string name="analyzer_mime_type">MIME Type</string>
+    <string name="analyzer_file_size">File Size</string>
+    <string name="analyzer_size_unknown">Maloom nahi</string>
+    <string name="analyzer_resume_support">Resume Support</string>
+    <string name="analyzer_filename_label">File ka naam</string>
+    <string name="analyzer_renditions_title">Dastiyab Options</string>
+    <string name="analyzer_yes">Haan (Range)</string>
+    <string name="analyzer_no">Nahi</string>
+
+    <!-- Downloads -->
+    <string name="downloads_title">Downloads</string>
+    <string name="tab_active">Active</string>
+    <string name="tab_queued">Queue</string>
+    <string name="tab_paused">Ruke Hue</string>
+    <string name="tab_completed">Mukammal</string>
+    <string name="tab_failed">Nakami</string>
+    <string name="downloads_empty_title">Is tab mein koi download nahi</string>
+    <string name="downloads_empty_body">Download shuru karne ke liye Home par direct file ya non-DRM HLS link paste karein.</string>
+    <string name="details_title">Download Ki Tafseel</string>
+    <string name="details_speed_history">Speed Record</string>
+    <string name="details_diagnostic">Diagnostic Info (Mahfooz)</string>
+
+    <!-- Browser -->
+    <string name="browser_title">Browser</string>
+    <string name="browser_url_hint">Website URL likhein ya search karein</string>
+    <string name="browser_clear_data">Browser Data Saaf Karein</string>
+    <string name="browser_download_detected">Downloadable File Mil Gayi</string>
+    <string name="browser_secure_connection">Mahfooz HTTPS connection</string>
+
+    <!-- Torrent -->
+    <string name="torrent_add_title">Torrent / Magnet Shamil Karein</string>
+    <string name="torrent_details_title">Torrent Ki Tafseel</string>
+    <string name="torrent_magnet_label">Magnet Link</string>
+    <string name="torrent_parse_button">Metadata Parse Karein</string>
+    <string name="torrent_honest_notice">Sacha v1 scope: DownloadX asli Magnet aur .torrent Bencode files ko parse karta hai aur file list/trackers dikhata hai. Mukammal P2P swarming ke liye native engine aglay update mein aayega. Agar web seed ho to seedha download karein ya external torrent client mein kholein.</string>
+    <string name="torrent_open_external">Torrent App Mein Kholein</string>
+    <string name="torrent_download_webseed">Web Seed Download Karein</string>
+    <string name="torrent_legal_notice">Sirf wohi files download karein jinki aapko qanooni ijazat ho.</string>
+    <string name="torrent_seeding_toggle">Seeding Toggle (Aglay P2P Engine Ke Liye)</string>
+
+    <!-- Files -->
+    <string name="files_title">Files</string>
+    <string name="files_search_hint">Download shuda files dhoondein…</string>
+    <string name="files_empty_title">Abhi koi file download nahi hui</string>
+    <string name="files_empty_body">Mukammal downloads yahan nazar aayenge taake aap khol, share ya manage kar sakein.</string>
+    <string name="apk_warning_title">APK Ehtiyat Se Install Karein</string>
+    <string name="apk_warning_body">Anjaan jagah se APK nuqsan deh ho sakti hai. DownloadX khud install nahi karta aur antivirus scan nahi karta. Sirf bharosay wali file hi install karein.</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_appearance">Theme</string>
+    <string name="settings_language">Zuban</string>
+    <string name="settings_downloads">Download Settings</string>
+    <string name="settings_concurrent">Ek Saath Downloads</string>
+    <string name="settings_wifi_only">Sirf Wi-Fi Par</string>
+    <string name="settings_mobile_warning">Mobile Data Ki Ittila</string>
+    <string name="settings_speed_limit">Download Speed Limit</string>
+    <string name="settings_upload_limit">Torrent Upload Limit</string>
+    <string name="settings_unlimited">Be-had</string>
+    <string name="settings_destination">Download Folder (SAF)</string>
+    <string name="settings_notifications">Notifications</string>
+    <string name="settings_storage">Storage</string>
+    <string name="settings_clear_temp">Temp Files Saaf Karein</string>
+    <string name="settings_privacy">Privacy aur Diagnostics</string>
+    <string name="settings_privacy_note">Local-first storage. Login zaroori nahi. v1.0.0 mein koi ads nahi hain. URLs, cookies aur files kabhi upload nahi hotin.</string>
+    <string name="settings_about">DownloadX Ke Baare Mein</string>
+    <string name="settings_ads_status">Ads: Band (v1.0.0)</string>
+
+    <!-- Onboarding & Permissions -->
+    <string name="onboarding_title">DownloadX Mein Khush Amdeed</string>
+    <string name="onboarding_body">Links ko imaandari se check karein, direct files aur non-DRM HLS streams download karein, browser aur torrent metadata istemal karein — bina ads aur bina login ke.</string>
+    <string name="onboarding_limits_title">Saaf Hudood</string>
+    <string name="onboarding_limits_body">Aise webpages jo direct file na dein, DRM-protected streams, ya login/paywall wali cheezein auto-download nahi ki ja sakteen.</string>
+    <string name="permission_notif_title">Download Alerts On Rakhein</string>
+    <string name="permission_notif_body">Live progress, Pause/Cancel buttons aur download complete hone ki ittila ke liye notifications ki ijazat dein.</string>
+
+    <!-- Errors -->
+    <string name="error_webpage_only">Ye link webpage kholta hai; direct downloadable file nahi mili.</string>
+    <string name="error_drm">Ye stream DRM-protected hai; download supported nahi.</string>
+    <string name="error_wifi_waiting">Wi-Fi available hone par download dobara shuru hoga.</string>
+</resources>

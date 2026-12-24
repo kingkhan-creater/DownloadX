@@ -1,0 +1,141 @@
+<resources>
+    <string name="app_name">DownloadX</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_downloads">Downloads</string>
+    <string name="nav_browser">Browser</string>
+    <string name="nav_files">Files</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Common Actions -->
+    <string name="action_analyze">Analyze Link</string>
+    <string name="action_download">Download</string>
+    <string name="action_paste">Paste</string>
+    <string name="action_clear">Clear</string>
+    <string name="action_pause">Pause</string>
+    <string name="action_resume">Resume</string>
+    <string name="action_retry">Retry</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_remove">Remove</string>
+    <string name="action_details">Details</string>
+    <string name="action_open">Open</string>
+    <string name="action_share">Share</string>
+    <string name="action_rename">Rename</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_copy_link">Copy Link</string>
+    <string name="action_open_browser">Open in Browser</string>
+    <string name="action_detect_in_browser">Detect in Browser</string>
+    <string name="browser_detected_badge">Detected</string>
+    <string name="browser_detected_title">Detected Media &amp; Files</string>
+    <string name="browser_detected_subtitle">Ordinary public media/file requests observed on this page. DRM-protected streams cannot be decrypted.</string>
+    <string name="action_pause_all">Pause All</string>
+    <string name="action_resume_all">Resume All</string>
+    <string name="action_clear_completed">Clear Completed</string>
+    <string name="action_add_torrent">Add Torrent</string>
+    <string name="action_pick_torrent">Pick .torrent File</string>
+    <string name="action_save">Save</string>
+    <string name="action_get_started">Get Started</string>
+    <string name="action_allow_notifications">Allow Notifications</string>
+    <string name="action_skip_for_now">Skip for now</string>
+    <string name="action_confirm">Confirm</string>
+    <string name="action_back">Back</string>
+
+    <!-- Home -->
+    <string name="home_subtitle">Fast, honest, local-first download manager</string>
+    <string name="home_url_label">Paste file, stream, or magnet link</string>
+    <string name="home_url_placeholder">https://example.com/file.zip or magnet:?xt=...</string>
+    <string name="home_active_summary">Active Transfers</string>
+    <string name="home_recent_downloads">Recent Downloads</string>
+    <string name="home_quick_categories">Quick Categories</string>
+    <string name="home_empty_title">Paste a link to get started</string>
+    <string name="home_empty_body">DownloadX inspects links before downloading so you always see the real file type, size, and support status.</string>
+    <string name="home_torrent_shortcut">Add magnet or .torrent</string>
+
+    <!-- Analyzer -->
+    <string name="analyzer_title">Link Analyzer</string>
+    <string name="analyzer_loading">Inspecting headers, redirects, and manifest…</string>
+    <string name="analyzer_original_url">Original URL</string>
+    <string name="analyzer_final_host">Host</string>
+    <string name="analyzer_resource_type">Resource Type</string>
+    <string name="analyzer_mime_type">MIME Type</string>
+    <string name="analyzer_file_size">File Size</string>
+    <string name="analyzer_size_unknown">Unknown</string>
+    <string name="analyzer_resume_support">Resume Support</string>
+    <string name="analyzer_filename_label">Save as filename</string>
+    <string name="analyzer_renditions_title">Available Options</string>
+    <string name="analyzer_yes">Yes (Range)</string>
+    <string name="analyzer_no">No</string>
+
+    <!-- Downloads -->
+    <string name="downloads_title">Downloads</string>
+    <string name="tab_active">Active</string>
+    <string name="tab_queued">Queued</string>
+    <string name="tab_paused">Paused</string>
+    <string name="tab_completed">Completed</string>
+    <string name="tab_failed">Failed</string>
+    <string name="downloads_empty_title">No downloads in this tab</string>
+    <string name="downloads_empty_body">Paste a direct file or non-DRM HLS link from Home to start downloading.</string>
+    <string name="details_title">Download Details</string>
+    <string name="details_speed_history">Speed History</string>
+    <string name="details_diagnostic">Diagnostic Info (Redacted)</string>
+
+    <!-- Browser -->
+    <string name="browser_title">Browser</string>
+    <string name="browser_url_hint">Enter website URL or search</string>
+    <string name="browser_clear_data">Clear Browsing Data</string>
+    <string name="browser_download_detected">Downloadable File Detected</string>
+    <string name="browser_secure_connection">Secure HTTPS connection</string>
+
+    <!-- Torrent -->
+    <string name="torrent_add_title">Add Torrent / Magnet</string>
+    <string name="torrent_details_title">Torrent Details</string>
+    <string name="torrent_magnet_label">Magnet URI</string>
+    <string name="torrent_parse_button">Parse Metadata</string>
+    <string name="torrent_honest_notice">Honest v1 scope: DownloadX parses real Magnet URIs and .torrent Bencode files, inspects file lists/trackers, and saves metadata locally. Full P2P swarming requires a native engine planned for a future update. You can download HTTP web seeds directly or open the magnet in an external torrent client.</string>
+    <string name="torrent_open_external">Open in Torrent Client</string>
+    <string name="torrent_download_webseed">Download Web Seed</string>
+    <string name="torrent_legal_notice">Only download or share content you have the legal right to access.</string>
+    <string name="torrent_seeding_toggle">Seeding Enabled (Future P2P Engine)</string>
+
+    <!-- Files -->
+    <string name="files_title">Files</string>
+    <string name="files_search_hint">Search downloaded files…</string>
+    <string name="files_empty_title">No downloaded files yet</string>
+    <string name="files_empty_body">Completed files saved in DownloadX will appear here for easy opening, sharing, and management.</string>
+    <string name="apk_warning_title">Install APK Safely</string>
+    <string name="apk_warning_body">APKs can be harmful if downloaded from untrusted sources. DownloadX never installs APKs automatically and does not run antivirus scanning. Continue only if you trust this file.</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_appearance">Appearance</string>
+    <string name="settings_language">Language</string>
+    <string name="settings_downloads">Download Settings</string>
+    <string name="settings_concurrent">Concurrent Downloads</string>
+    <string name="settings_wifi_only">Wi-Fi Only</string>
+    <string name="settings_mobile_warning">Mobile Data Warning</string>
+    <string name="settings_speed_limit">Global Download Speed Limit</string>
+    <string name="settings_upload_limit">Torrent Upload Limit</string>
+    <string name="settings_unlimited">Unlimited</string>
+    <string name="settings_destination">Download Folder (SAF)</string>
+    <string name="settings_notifications">Notifications</string>
+    <string name="settings_storage">Storage</string>
+    <string name="settings_clear_temp">Clear Temporary Files</string>
+    <string name="settings_privacy">Privacy &amp; Diagnostics</string>
+    <string name="settings_privacy_note">Local-first storage. No account required. Ads are disabled in v1.0.0. URLs, cookies, and downloaded files are never uploaded.</string>
+    <string name="settings_about">About DownloadX</string>
+    <string name="settings_ads_status">Ads: Disabled (v1.0.0)</string>
+
+    <!-- Onboarding & Permissions -->
+    <string name="onboarding_title">Welcome to DownloadX</string>
+    <string name="onboarding_body">Analyze links honestly, download direct files and non-DRM HLS streams reliably, browse safely, and inspect torrent metadata — all local-first with zero ads.</string>
+    <string name="onboarding_limits_title">Clear Limitations</string>
+    <string name="onboarding_limits_body">Webpages that do not expose a direct file, DRM-protected streams, and paywalled or login-protected content cannot be downloaded automatically.</string>
+    <string name="permission_notif_title">Stay Updated on Downloads</string>
+    <string name="permission_notif_body">Allow notifications to see live transfer progress, pause or cancel downloads from the shade, and get alerted when files finish.</string>
+
+    <!-- Errors -->
+    <string name="error_webpage_only">This link opens a webpage, not a direct file.</string>
+    <string name="error_drm">This stream is DRM-protected or otherwise unavailable for download.</string>
+    <string name="error_wifi_waiting">Wi-Fi only is enabled. Download will resume when Wi-Fi is available.</string>
+</resources>
