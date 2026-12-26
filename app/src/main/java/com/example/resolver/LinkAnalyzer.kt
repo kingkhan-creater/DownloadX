@@ -7,6 +7,7 @@ import com.example.resolver.adapters.CloudProviderAdapter
 import com.example.resolver.adapters.DropboxAdapter
 import com.example.resolver.adapters.GoogleDriveAdapter
 import com.example.resolver.adapters.OneDriveAdapter
+import com.example.resolver.adapters.YouTubeExtractorAdapter
 import com.example.resolver.stream.DashParser
 import com.example.resolver.stream.HlsParser
 import com.example.security.NetworkSecurityConfig
@@ -30,7 +31,8 @@ class LinkAnalyzer(
         GoogleDriveAdapter(),
         DropboxAdapter(),
         OneDriveAdapter()
-    )
+    ),
+    private val youTubeAdapter: YouTubeExtractorAdapter = YouTubeExtractorAdapter(client)
 ) {
     suspend fun analyze(
         rawInput: String,
@@ -103,6 +105,10 @@ class LinkAnalyzer(
     }
 
     private fun analyzeHttp(url: String, sessionHeaders: RequestSessionHeaders?): AnalysisResult {
+        if (youTubeAdapter.matches(url)) {
+            return youTubeAdapter.analyze(url)
+        }
+
         // Check documented cloud provider adapters first
         val adapter = cloudAdapters.firstOrNull { it.matches(url) }
         if (adapter != null) {
