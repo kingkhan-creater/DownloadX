@@ -7,6 +7,7 @@ import com.example.resolver.adapters.CloudProviderAdapter
 import com.example.resolver.adapters.DropboxAdapter
 import com.example.resolver.adapters.GoogleDriveAdapter
 import com.example.resolver.adapters.OneDriveAdapter
+import com.example.resolver.adapters.RemoteExtractorAdapter
 import com.example.resolver.adapters.YouTubeExtractorAdapter
 import com.example.resolver.stream.DashParser
 import com.example.resolver.stream.HlsParser
@@ -32,7 +33,8 @@ class LinkAnalyzer(
         DropboxAdapter(),
         OneDriveAdapter()
     ),
-    private val youTubeAdapter: YouTubeExtractorAdapter = YouTubeExtractorAdapter(client)
+    private val youTubeAdapter: YouTubeExtractorAdapter = YouTubeExtractorAdapter(client),
+    private val remoteExtractorAdapter: RemoteExtractorAdapter = RemoteExtractorAdapter()
 ) {
     suspend fun analyze(
         rawInput: String,
@@ -79,6 +81,7 @@ class LinkAnalyzer(
                         statusReasonUr = "Magnet link parse ho gaya hai (${meta.trackers.size} trackers). Torrents section mein details dekhein."
                     )
                 } else {
+                    remoteExtractorAdapter.extract(url)?.let { return it }
                     AnalysisResult(
                         originalUrl = Redaction.redactUrl(rawInput),
                         finalUrl = "",
@@ -106,7 +109,10 @@ class LinkAnalyzer(
 
     private fun analyzeHttp(url: String, sessionHeaders: RequestSessionHeaders?): AnalysisResult {
         if (youTubeAdapter.matches(url)) {
-            return youTubeAdapter.analyze(url)
+            val ytResult = youTubeAdapter.analyze(url)
+            if (ytResult.canDownloadDirectly) return ytResult
+            remoteExtractorAdapter.extract(url)?.let { return it }
+            return ytResult
         }
 
         // Check documented cloud provider adapters first
@@ -297,6 +303,7 @@ class LinkAnalyzer(
                         statusReasonUr = "Is page par ${extractedMedia.size} public downloadable link(s) mil gaye hain."
                     )
                 } else {
+                    remoteExtractorAdapter.extract(url)?.let { return it }
                     AnalysisResult(
                         originalUrl = url,
                         finalUrl = probe.finalUrl,

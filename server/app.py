@@ -8,6 +8,12 @@ import yt_dlp
 app = FastAPI(title="DownloadX Extractor API", version="1.0.0")
 
 API_KEY = os.getenv("API_KEY", "").strip()
+YOUTUBE_COOKIES = os.getenv("YOUTUBE_COOKIES", "").strip()
+COOKIES_PATH = "/tmp/yt_cookies.txt"
+
+if YOUTUBE_COOKIES:
+    with open(COOKIES_PATH, "w", encoding="utf-8") as f:
+        f.write(YOUTUBE_COOKIES)
 
 
 class ExtractRequest(BaseModel):
@@ -24,13 +30,16 @@ def _extract_info(url: str) -> dict[str, Any]:
     if not clean_url.startswith(("http://", "https://")):
         raise HTTPException(status_code=400, detail="Only http:// and https:// URLs are supported.")
 
-    ydl_opts = {
+    ydl_opts: dict[str, Any] = {
         "quiet": True,
         "no_warnings": True,
         "skip_download": True,
         "noplaylist": True,
         "extract_flat": False,
+        "extractor_args": {"youtube": {"player_client": ["android", "web"]}},
     }
+    if YOUTUBE_COOKIES and os.path.exists(COOKIES_PATH):
+        ydl_opts["cookiefile"] = COOKIES_PATH
 
     try:
         with yt_dlp.YoutubeDL(ydl_opts) as ydl:
