@@ -8,6 +8,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import com.example.domain.model.LanguagePreference
 import java.util.Locale
@@ -24,13 +25,14 @@ fun ProvideAppLanguage(
     content: @Composable () -> Unit
 ) {
     val baseContext = LocalContext.current
-    val localizedContext = remember(baseContext, preference) {
+    val baseConfig = LocalConfiguration.current
+    val localizedContext = remember(baseContext, baseConfig, preference) {
         val locale = when (preference) {
             LanguagePreference.ENGLISH -> Locale.ENGLISH
             LanguagePreference.ROMAN_URDU -> Locale("ur")
             LanguagePreference.SYSTEM -> Locale.getDefault()
         }
-        val config = Configuration(baseContext.resources.configuration)
+        val config = Configuration(baseConfig)
         config.setLocale(locale)
         config.setLayoutDirection(Locale.ENGLISH) // Roman Urdu uses Latin script (LTR)
         baseContext.createConfigurationContext(config)
