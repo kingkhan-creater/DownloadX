@@ -81,7 +81,6 @@ class LinkAnalyzer(
                         statusReasonUr = "Magnet link parse ho gaya hai (${meta.trackers.size} trackers). Torrents section mein details dekhein."
                     )
                 } else {
-                    remoteExtractorAdapter.extract(url)?.let { return it }
                     AnalysisResult(
                         originalUrl = Redaction.redactUrl(rawInput),
                         finalUrl = "",
