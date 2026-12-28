@@ -65,7 +65,10 @@ class RemoteExtractorAdapter(
         val formatsArray = root.optJSONArray("formats") ?: return null
 
         val progressive = mutableListOf<MediaRendition>()
+        val videoOnlyMp4 = mutableListOf<MediaRendition>()
         val audioOnly = mutableListOf<MediaRendition>()
+        var bestM4aAudioUrl: String? = null
+        var bestM4aTbr = -1.0
 
         for (i in 0 until formatsArray.length()) {
             val obj = formatsArray.optJSONObject(i) ?: continue
@@ -76,6 +79,7 @@ class RemoteExtractorAdapter(
             val ext = obj.optString("ext", "mp4").ifBlank { "mp4" }
             val res = obj.optString("resolution", "").takeIf { it.isNotBlank() && it != "null" }
             val formatId = obj.optString("format_id", i.toString())
+            val tbr = obj.optDouble("tbr", -1.0)
 
             if (hasVideo && hasAudio) {
                 progressive += MediaRendition(
@@ -87,11 +91,25 @@ class RemoteExtractorAdapter(
                     isAudioOnly = false,
                     durationSeconds = duration
                 )
+            } else if (hasVideo && !hasAudio && ext.equals("mp4", ignoreCase = true)) {
+                videoOnlyMp4 += MediaRendition(
+                    id = "remote_vonly_${i}_$formatId",
+                    label = "${res ?: "HD Video"} (MP4 + Audio)",
+                    url = directUrl,
+                    resolution = res,
+                    mimeType = "video/mp4",
+                    isAudioOnly = false,
+                    durationSeconds = duration
+                )
             } else if (hasAudio && !hasVideo) {
-                val tbr = obj.optDouble("tbr", -1.0).takeIf { it > 0.0 }?.toInt()
+                if (ext.equals("m4a", ignoreCase = true) && tbr > bestM4aTbr) {
+                    bestM4aTbr = tbr
+                    bestM4aAudioUrl = directUrl
+                }
+                val tbrInt = tbr.takeIf { it > 0.0 }?.toInt()
                 audioOnly += MediaRendition(
                     id = "remote_audio_${i}_$formatId",
-                    label = "Audio ${tbr?.let { "${it}kbps" } ?: ""} (${ext.uppercase()})".trim(),
+                    label = "Audio ${tbrInt?.let { "${it}kbps" } ?: ""} (${ext.uppercase()})".trim(),
                     url = directUrl,
                     mimeType = mimeForExt(ext, isAudio = true),
                     isAudioOnly = true,
@@ -100,11 +118,20 @@ class RemoteExtractorAdapter(
             }
         }
 
+        val adaptiveMp4 = if (bestM4aAudioUrl != null) {
+            videoOnlyMp4
+                .sortedByDescending { it.resolution?.filter(Char::isDigit)?.toIntOrNull() ?: 0 }
+                .distinctBy { it.resolution }
+                .map { it.copy(companionAudioUrl = bestM4aAudioUrl) }
+        } else {
+            emptyList()
+        }
+
         val sortedProg = progressive.sortedByDescending {
             it.resolution?.filter(Char::isDigit)?.toIntOrNull() ?: 0
         }
-        val allRenditions = sortedProg + audioOnly
-        val primary = sortedProg.firstOrNull() ?: audioOnly.firstOrNull() ?: return null
+        val allRenditions = (adaptiveMp4 + sortedProg + audioOnly).distinctBy { it.url }
+        val primary = adaptiveMp4.firstOrNull() ?: sortedProg.firstOrNull() ?: audioOnly.firstOrNull() ?: return null
 
         val ext = if (primary.isAudioOnly) "m4a" else "mp4"
         val safeBase = FilenameSanitizer.sanitize(title).substringBeforeLast('.').ifBlank { "video" }

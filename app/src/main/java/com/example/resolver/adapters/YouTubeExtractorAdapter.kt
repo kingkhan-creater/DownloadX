@@ -81,8 +81,39 @@ class YouTubeExtractorAdapter(
                     )
                 }
 
-            val allRenditions = progressiveRenditions + audioRenditions
-            val defaultRendition = progressiveRenditions.firstOrNull() ?: audioRenditions.firstOrNull()
+            val bestM4aAudioUrl = info.audioStreams
+                .filter { it.isUrl && it.content.isNotBlank() && it.format?.suffix.equals("m4a", ignoreCase = true) }
+                .maxByOrNull { it.averageBitrate }
+                ?.content
+
+            val adaptiveMp4Renditions = if (bestM4aAudioUrl != null) {
+                info.videoOnlyStreams
+                    .filter { it.isUrl && it.content.isNotBlank() && it.format?.suffix.equals("mp4", ignoreCase = true) }
+                    .sortedByDescending { it.resolution.filter(Char::isDigit).toIntOrNull() ?: 0 }
+                    .distinctBy { it.resolution }
+                    .mapIndexed { idx, stream ->
+                        val res = stream.resolution.ifBlank { "video" }
+                        MediaRendition(
+                            id = "yt_hd_${idx}_${stream.itag}",
+                            label = "$res (MP4 + Audio)",
+                            url = stream.content,
+                            resolution = stream.resolution.takeIf { it.isNotBlank() },
+                            codecs = stream.codec,
+                            mimeType = "video/mp4",
+                            isAudioOnly = false,
+                            durationSeconds = duration,
+                            companionAudioUrl = bestM4aAudioUrl
+                        )
+                    }
+            } else {
+                emptyList()
+            }
+
+            val allRenditions = (adaptiveMp4Renditions + progressiveRenditions + audioRenditions)
+                .distinctBy { it.url }
+            val defaultRendition = adaptiveMp4Renditions.firstOrNull()
+                ?: progressiveRenditions.firstOrNull()
+                ?: audioRenditions.firstOrNull()
 
             if (defaultRendition == null) {
                 AnalysisResult(

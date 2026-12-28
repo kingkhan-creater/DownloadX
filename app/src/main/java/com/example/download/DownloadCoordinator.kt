@@ -102,6 +102,11 @@ class DownloadCoordinator(
         val uniqueName = FilenameSanitizer.ensureUniqueName(existingNames, desiredName)
         val tempFile = File(fileRepository.tempDir, "$id.part")
         val targetUrl = selectedUrl?.takeIf { it.isNotBlank() } ?: result.finalUrl.ifBlank { result.originalUrl }
+        val chosenRendition = result.renditions.firstOrNull { it.url == targetUrl }
+        val companionAudioUrl = chosenRendition?.companionAudioUrl?.takeIf { it.isNotBlank() }
+        if (companionAudioUrl != null) {
+            File("${tempFile.absolutePath}.audio_url").writeText(companionAudioUrl)
+        }
 
         val entity = DownloadTaskEntity(
             id = id,
@@ -340,6 +345,13 @@ class DownloadCoordinator(
                 }
 
                 val sessionHeaders = sessionHeadersByTask[task.id]
+                val audioUrlFile = File("${tempFile.absolutePath}.audio_url")
+                val companionAudioUrl = if (audioUrlFile.exists()) {
+                    audioUrlFile.readText().trim().takeIf { it.isNotBlank() }
+                } else {
+                    null
+                }
+
                 val outcome = if (task.resourceType == ResourceType.HLS.name) {
                     streamCoordinator.downloadHls(
                         playlistUrl = task.sourceUrl,
@@ -349,6 +361,17 @@ class DownloadCoordinator(
                         shouldCancel = { cancelFlag.get() },
                         onProgress = progressCallback,
                         sessionHeaders = sessionHeaders
+                    )
+                } else if (companionAudioUrl != null) {
+                    executeAdaptiveMuxedDownload(
+                        videoUrl = task.sourceUrl,
+                        audioUrl = companionAudioUrl,
+                        finalTempFile = tempFile,
+                        audioUrlFile = audioUrlFile,
+                        pauseFlag = pauseFlag,
+                        cancelFlag = cancelFlag,
+                        sessionHeaders = sessionHeaders,
+                        progressCallback = progressCallback
                     )
                 } else {
                     httpEngine.execute(
@@ -501,6 +524,92 @@ class DownloadCoordinator(
             progressPercent = pct,
             primaryTaskId = if (active.size == 1) first.id else null
         )
+    }
+
+    private suspend fun executeAdaptiveMuxedDownload(
+        videoUrl: String,
+        audioUrl: String,
+        finalTempFile: File,
+        audioUrlFile: File,
+        pauseFlag: AtomicBoolean,
+        cancelFlag: AtomicBoolean,
+        sessionHeaders: RequestSessionHeaders?,
+        progressCallback: suspend (DownloadProgressUpdate) -> Unit
+    ): EngineOutcome {
+        val videoTempFile = File("${finalTempFile.absolutePath}.vpart")
+        val audioTempFile = File("${finalTempFile.absolutePath}.apart")
+
+        val videoOutcome = httpEngine.execute(
+            url = videoUrl,
+            tempFile = videoTempFile,
+            supportsRangeHint = true,
+            etagHint = null,
+            lastModifiedHint = null,
+            speedLimiter = speedLimiter,
+            shouldPause = { pauseFlag.get() },
+            shouldCancel = { cancelFlag.get() },
+            onProgress = progressCallback,
+            sessionHeaders = sessionHeaders
+        )
+        when (videoOutcome) {
+            is EngineOutcome.Completed -> Unit
+            is EngineOutcome.Canceled -> {
+                videoTempFile.delete()
+                audioTempFile.delete()
+                audioUrlFile.delete()
+                return videoOutcome
+            }
+            is EngineOutcome.Paused, is EngineOutcome.Failed -> return videoOutcome
+        }
+
+        val videoBytes = videoOutcome.totalBytes
+        val audioOutcome = httpEngine.execute(
+            url = audioUrl,
+            tempFile = audioTempFile,
+            supportsRangeHint = true,
+            etagHint = null,
+            lastModifiedHint = null,
+            speedLimiter = speedLimiter,
+            shouldPause = { pauseFlag.get() },
+            shouldCancel = { cancelFlag.get() },
+            onProgress = { upd ->
+                progressCallback(
+                    upd.copy(
+                        downloadedBytes = videoBytes + upd.downloadedBytes,
+                        totalBytes = upd.totalBytes?.let { videoBytes + it }
+                    )
+                )
+            },
+            sessionHeaders = sessionHeaders
+        )
+        when (audioOutcome) {
+            is EngineOutcome.Completed -> Unit
+            is EngineOutcome.Canceled -> {
+                videoTempFile.delete()
+                audioTempFile.delete()
+                audioUrlFile.delete()
+                return audioOutcome
+            }
+            is EngineOutcome.Paused -> return EngineOutcome.Paused(videoBytes + audioOutcome.downloadedBytes)
+            is EngineOutcome.Failed -> return audioOutcome
+        }
+
+        return try {
+            Mp4MediaMuxer.mux(videoTempFile, audioTempFile, finalTempFile)
+            videoTempFile.delete()
+            audioTempFile.delete()
+            audioUrlFile.delete()
+            EngineOutcome.Completed(
+                file = finalTempFile,
+                totalBytes = finalTempFile.length(),
+                etag = null,
+                lastModified = null,
+                supportsRange = false
+            )
+        } catch (e: Exception) {
+            finalTempFile.delete()
+            EngineOutcome.Failed("MUX_FAILED", "Could not merge video and audio: ${e.message ?: "Unknown error"}")
+        }
     }
 
     companion object {

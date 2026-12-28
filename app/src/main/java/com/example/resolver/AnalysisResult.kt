@@ -25,7 +25,8 @@ data class MediaRendition(
     val isAudioOnly: Boolean = false,
     val isDrmProtected: Boolean = false,
     val segmentCount: Int? = null,
-    val durationSeconds: Double? = null
+    val durationSeconds: Double? = null,
+    val companionAudioUrl: String? = null
 )
 
 data class AnalysisResult(
